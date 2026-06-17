@@ -1,0 +1,1235 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="MDP Firmware Documentation">
+      
+      
+        <meta name="author" content="Wei Ming">
+      
+      
+      
+        <link rel="prev" href="../architecture/">
+      
+      
+        <link rel="next" href="../markdown/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.0.45">
+    
+    
+      
+        <title>West & Zephyr Configuration — How It All Works - MDP_Firmware Documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.fba56155.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.dfe2e883.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#west-zephyr-configuration-how-it-all-works" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="MDP_Firmware Documentation" class="md-header__button md-logo" aria-label="MDP_Firmware Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MDP_Firmware Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              West &amp; Zephyr Configuration — How It All Works
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="MDP_Firmware Documentation" class="md-nav__button md-logo" aria-label="MDP_Firmware Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+
+    </a>
+    MDP_Firmware Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Get started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  West & Zephyr config
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  West & Zephyr config
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-westyml-the-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0. <code>west.yml</code> — the manifest
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-big-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. The big picture
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-devicetree-how-to-read-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Devicetree: how to read it
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Devicetree: how to read it">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-syntax-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.1 Syntax basics
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-the-layers-in-the-order-theyre-merged" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.2 The layers, in the order they're merged
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-the-two-patterns-used-in-this-overlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.3 The two patterns used in this overlay
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-how-c-code-reads-devicetree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.4 How C code reads devicetree
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-kconfig-how-to-readfind-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Kconfig: how to read/find options
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Kconfig: how to read&#x2f;find options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-what-kconfig-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.1 What Kconfig is
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-where-kconfig-options-come-from-the-search-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.2 Where Kconfig options come from (the search space)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-how-to-find-what-you-can-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.3 How to <em>find</em> what you can add
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-prjconf-in-this-project-annotated" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.4 prj.conf in this project, annotated
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-typical-workflow-when-adding-a-new-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.5 Typical workflow when adding a new feature
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-quick-reference-files-in-this-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Quick reference: files in this project
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../markdown/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.27 19.385H1.73A1.73 1.73 0 0 1 0 17.655V6.345a1.73 1.73 0 0 1 1.73-1.73h20.54A1.73 1.73 0 0 1 24 6.345v11.308a1.73 1.73 0 0 1-1.73 1.731zM5.769 15.923v-4.5l2.308 2.885 2.307-2.885v4.5h2.308V8.078h-2.308l-2.307 2.885-2.308-2.885H3.46v7.847zM21.232 12h-2.309V8.077h-2.307V12h-2.308l3.461 4.039z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Markdown in 5min
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-westyml-the-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0. <code>west.yml</code> — the manifest
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-big-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. The big picture
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-devicetree-how-to-read-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Devicetree: how to read it
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Devicetree: how to read it">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-syntax-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.1 Syntax basics
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-the-layers-in-the-order-theyre-merged" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.2 The layers, in the order they're merged
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-the-two-patterns-used-in-this-overlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.3 The two patterns used in this overlay
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-how-c-code-reads-devicetree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.4 How C code reads devicetree
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-kconfig-how-to-readfind-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Kconfig: how to read/find options
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Kconfig: how to read&#x2f;find options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-what-kconfig-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.1 What Kconfig is
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-where-kconfig-options-come-from-the-search-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.2 Where Kconfig options come from (the search space)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-how-to-find-what-you-can-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.3 How to <em>find</em> what you can add
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-prjconf-in-this-project-annotated" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.4 prj.conf in this project, annotated
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-typical-workflow-when-adding-a-new-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.5 Typical workflow when adding a new feature
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-quick-reference-files-in-this-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Quick reference: files in this project
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<h1 id="west-zephyr-configuration-how-it-all-works">West &amp; Zephyr Configuration — How It All Works<a class="headerlink" href="#west-zephyr-configuration-how-it-all-works" title="Permanent link">&para;</a></h1>
+<p>Everything about configuring this West workspace and the firmware it builds: the <code>west.yml</code> manifest (what gets fetched), and the two configuration systems every Zephyr project uses (devicetree + Kconfig), using files from <strong>this project</strong> as examples.</p>
+<hr />
+<h2 id="0-westyml-the-manifest">0. <code>west.yml</code> — the manifest<a class="headerlink" href="#0-westyml-the-manifest" title="Permanent link">&para;</a></h2>
+<p><code>west.yml</code> (repo root) tells West which projects/modules to fetch and at which revisions. You don't write this — it already exists in the repo.</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">manifest</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">remotes</span><span class="p">:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zephyrproject-rtos</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">      </span><span class="nt">url-base</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/zephyrproject-rtos</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eclipse-zenoh</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">      </span><span class="nt">url-base</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/eclipse-zenoh</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="nt">projects</span><span class="p">:</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zephyr</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">      </span><span class="nt">remote</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zephyrproject-rtos</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">      </span><span class="nt">revision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v4.0.0</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">      </span><span class="nt">import</span><span class="p">:</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">        </span><span class="nt">name-allowlist</span><span class="p">:</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cmsis</span><span class="w">        </span><span class="c1"># ARM Cortex core headers (CPU defs, NVIC, etc.)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hal_stm32</span><span class="w">      </span><span class="c1"># ST hardware abstraction — STM32F407 drivers/pinctrl/clock</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">picolibc</span><span class="w">       </span><span class="c1"># Small C library (printf, malloc, etc.) used by Zephyr</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">segger</span><span class="w">         </span><span class="c1"># SEGGER RTT — debug print over ST-LINK without UART</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zenoh-pico</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">      </span><span class="nt">remote</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eclipse-zenoh</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">      </span><span class="nt">revision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.8.0</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">      </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">modules/lib/zenoh-pico</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">  </span><span class="nt">self</span><span class="p">:</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mdp_firmware</span><span class="w">               </span><span class="c1"># This repo is the West manifest + workspace root</span>
+</span></code></pre></div>
+<p>Notes:</p>
+<ul>
+<li><code>remotes</code> only declare base URLs — each project under <code>projects</code> still needs its own <code>name</code>/<code>revision</code>.</li>
+<li>Zephyr's own upstream manifest pulls in ~81 repos; the <code>name-allowlist</code> under the <code>zephyr</code> project trims that down to the 4 modules this board actually needs.</li>
+<li><code>zenoh-pico</code> isn't part of Zephyr's module list, so it's a separate top-level project with its own remote and explicit <code>path</code>.</li>
+<li><code>self.path: mdp_firmware</code> tells West this repo lives one level inside the workspace (<code>mdp_mcu/mdp_firmware/</code>), not at the workspace root itself.</li>
+</ul>
+<p>For what each fetched piece (Zephyr, modules, <code>build/</code>) actually is, see <a href="../architecture/">architecture.md</a>.</p>
+<hr />
+<h2 id="1-the-big-picture">1. The big picture<a class="headerlink" href="#1-the-big-picture" title="Permanent link">&para;</a></h2>
+<p>This doc covers two configuration systems every Zephyr project uses, beyond the manifest above.</p>
+<p>Zephyr builds a firmware image from two <em>independent</em> descriptions:</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Answers</th>
+<th>Files</th>
+<th>Ends up as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Devicetree (DT)</strong></td>
+<td>"What hardware exists, and how is it wired?"</td>
+<td><code>.dts</code>, <code>.dtsi</code>, <code>.overlay</code></td>
+<td><code>build/zephyr/zephyr.dts</code> + generated <code>devicetree_generated.h</code></td>
+</tr>
+<tr>
+<td><strong>Kconfig</strong></td>
+<td>"What software (drivers/subsystems/features) is compiled in?"</td>
+<td><code>Kconfig</code>, <code>prj.conf</code></td>
+<td><code>build/zephyr/.config</code> + generated <code>autoconf.h</code></td>
+</tr>
+</tbody>
+</table>
+<p>Both get turned into C headers full of <code>#define</code>s that your code reads at
+compile time. Neither one "knows" about the other directly — but a peripheral
+only actually <em>works</em> if <strong>both</strong> sides agree it exists:</p>
+<ul>
+<li>DT says "I2C2 is enabled, pins PB10/PB11" → driver gets instantiated</li>
+<li>Kconfig says <code>CONFIG_I2C=y</code> → the I2C driver <em>code</em> is compiled in</li>
+</ul>
+<p>If you do one without the other, the build usually still succeeds, but
+<code>device_is_ready()</code> returns false / the device doesn't show up.</p>
+<hr />
+<h2 id="2-devicetree-how-to-read-it">2. Devicetree: how to read it<a class="headerlink" href="#2-devicetree-how-to-read-it" title="Permanent link">&para;</a></h2>
+<h3 id="21-syntax-basics">2.1 Syntax basics<a class="headerlink" href="#21-syntax-basics" title="Permanent link">&para;</a></h3>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nl">node_label</span><span class="p">:</span><span class="w"> </span><span class="n">node</span><span class="o">-</span><span class="n">name</span><span class="err">@</span><span class="n">address</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;vendor,device&quot;</span><span class="p">;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;okay&quot;</span><span class="p">;</span><span class="w">          </span><span class="cm">/* or &quot;disabled&quot; */</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">some</span><span class="o">-</span><span class="n">property</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mh">0x1234</span><span class="o">&gt;</span><span class="p">;</span><span class="w"> </span><span class="cm">/* cell (integer) value */</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="n">another</span><span class="o">-</span><span class="n">prop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;string value&quot;</span><span class="p">;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="n">phandle</span><span class="o">-</span><span class="n">ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;&amp;</span><span class="n">other_node</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="p">;</span><span class="w">  </span><span class="cm">/* reference to another node + args */</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">};</span>
+</span></code></pre></div>
+<ul>
+<li><code>compatible</code> — tells Zephyr <em>which driver</em> binds to this node. Defined by a
+  YAML "binding" file under <code>zephyr/dts/bindings/</code>.</li>
+<li><code>status = "okay"</code> — the node is active; <code>"disabled"</code> — ignored by drivers.</li>
+<li><code>&amp;label { ... }</code> (outside <code>/{ }</code>) — this is <strong>not a new node</strong>, it's
+  "go find the node with this label (defined elsewhere) and merge these
+  properties into it."</li>
+</ul>
+<h3 id="22-the-layers-in-the-order-theyre-merged">2.2 The layers, in the order they're merged<a class="headerlink" href="#22-the-layers-in-the-order-theyre-merged" title="Permanent link">&para;</a></h3>
+<p>For this project, building <code>west build -b stm32f4_disco app</code> merges, in order:</p>
+<ol>
+<li><strong><code>zephyr/dts/arm/st/f4/stm32f405.dtsi</code></strong>
+   Defines <em>every</em> peripheral the STM32F407 chip physically has —
+   <code>usart1</code>, <code>i2c2</code>, <code>timers1</code>...<code>timers12</code>, <code>adc1</code>, <code>can1</code>, etc.
+   Almost everything starts as <code>status = "disabled"</code> because a generic chip
+   file can't know what's wired up on any particular board.</li>
+</ol>
+<p>Example (<code>stm32f405.dtsi</code>):
+   <div class="language-c highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nl">timers12</span><span class="p">:</span><span class="w"> </span><span class="n">timers</span><span class="err">@</span><span class="mi">40001800</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;st,stm32-timers&quot;</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mh">0x40001800</span><span class="w"> </span><span class="mh">0x400</span><span class="o">&gt;</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">clocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;&amp;</span><span class="n">rcc</span><span class="w"> </span><span class="n">STM32_CLOCK</span><span class="p">(</span><span class="n">APB1</span><span class="p">,</span><span class="w"> </span><span class="mi">6U</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;disabled&quot;</span><span class="p">;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="n">pwm</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">        </span><span class="n">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;st,stm32-pwm&quot;</span><span class="p">;</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">        </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;disabled&quot;</span><span class="p">;</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">        </span><span class="cp">#pwm-cells = &lt;3&gt;;</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="p">};</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="p">};</span>
+</span></code></pre></div></p>
+<ol>
+<li>
+<p><strong><code>zephyr/boards/st/stm32f4_disco/stm32f4_disco.dts</code></strong> — the <strong>board file</strong>.
+   This is "what a genuine STM32F4 Discovery board has wired up": it flips
+   specific peripherals to <code>status = "okay"</code>, sets their pins, and defines
+   board-specific things like <code>aliases { led0 = ... }</code> pointing at the
+   Discovery's actual LED (PD12).</p>
+</li>
+<li>
+<p><strong><code>app/boards/stm32f4_disco.overlay</code></strong> — <strong>your file</strong>, applied last.
+   Anything here wins. This is how you adapt a "Discovery" board file to the
+   real C30D hardware without touching the West-managed files above (which
+   would be overwritten if <code>zephyr/</code> is ever re-cloned).</p>
+</li>
+</ol>
+<p>You can see the final merged result any time:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>cat<span class="w"> </span>build/zephyr/zephyr.dts<span class="w">          </span><span class="c1"># the fully merged devicetree</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>cat<span class="w"> </span>build/zephyr/include/generated/zephyr/devicetree_generated.h<span class="w">  </span><span class="c1"># what your C code actually sees</span>
+</span></code></pre></div>
+<h3 id="23-the-two-patterns-used-in-this-overlay">2.3 The two patterns used in this overlay<a class="headerlink" href="#23-the-two-patterns-used-in-this-overlay" title="Permanent link">&para;</a></h3>
+<p><strong>Pattern A — enable + configure an existing node</strong> (most common):</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cm">/* app/boards/stm32f4_disco.overlay */</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="o">&amp;</span><span class="n">i2c2</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">pinctrl</span><span class="mi">-0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;&amp;</span><span class="n">i2c2_scl_pb10</span><span class="w"> </span><span class="o">&amp;</span><span class="n">i2c2_sda_pb11</span><span class="o">&gt;</span><span class="p">;</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="n">pinctrl</span><span class="o">-</span><span class="n">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;default&quot;</span><span class="p">;</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="n">clock</span><span class="o">-</span><span class="n">frequency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="n">I2C_BITRATE_FAST</span><span class="o">&gt;</span><span class="p">;</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;okay&quot;</span><span class="p">;</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">};</span>
+</span></code></pre></div>
+<ul>
+<li><code>&amp;i2c2</code> refers to the node already defined (disabled) in <code>stm32f405.dtsi</code>.</li>
+<li><code>pinctrl-0 = &lt;&amp;i2c2_scl_pb10 &amp;i2c2_sda_pb11&gt;</code> — these names come from
+  <code>modules/hal/stm32/dts/st/f4/stm32f407v(e-g)tx-pinctrl.dtsi</code>, a huge
+  auto-generated lookup table of every valid "peripheral signal → GPIO pin"
+  combination for this exact chip. You never hand-compute alternate function
+  numbers — you just pick the pre-defined name for the pin you want.</li>
+<li><code>status = "okay"</code> — turns the peripheral on.</li>
+</ul>
+<p><strong>Pattern B — invent new nodes for "just a GPIO with a name"</strong></p>
+<p>Things like an LED, button, or buzzer aren't separate hardware peripherals —
+they're just a GPIO pin you want to refer to by name in C. You create a new
+node under the root <code>/ { }</code>:</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="o">/</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">leds</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="n">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;gpio-leds&quot;</span><span class="p">;</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">        </span><span class="nl">c30d_led</span><span class="p">:</span><span class="w"> </span><span class="n">led_0</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">            </span><span class="n">gpios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;&amp;</span><span class="n">gpioe</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="n">GPIO_ACTIVE_HIGH</span><span class="o">&gt;</span><span class="p">;</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">            </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;C30D LED (PE8)&quot;</span><span class="p">;</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">        </span><span class="p">};</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="p">};</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="n">aliases</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">        </span><span class="n">led0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c30d_led</span><span class="p">;</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">    </span><span class="p">};</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="p">};</span>
+</span></code></pre></div>
+<ul>
+<li><code>compatible = "gpio-leds"</code> is a generic Zephyr binding that just wraps a
+  GPIO as a "LED device."</li>
+<li><code>aliases { led0 = &amp;c30d_led; }</code> is the important part: your C code does
+  <code>DT_ALIAS(led0)</code> and gets <em>this</em> node — redirecting the standard <code>led0</code>
+  alias from the Discovery's PD12 to the C30D's PE8, with zero app code
+  changes needed.</li>
+</ul>
+<h3 id="24-how-c-code-reads-devicetree">2.4 How C code reads devicetree<a class="headerlink" href="#24-how-c-code-reads-devicetree" title="Permanent link">&para;</a></h3>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="cp">#define LED0_NODE DT_ALIAS(led0)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">gpio_dt_spec</span><span class="w"> </span><span class="n">led</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GPIO_DT_SPEC_GET</span><span class="p">(</span><span class="n">LED0_NODE</span><span class="p">,</span><span class="w"> </span><span class="n">gpios</span><span class="p">);</span>
+</span></code></pre></div>
+<p><code>DT_ALIAS(led0)</code> and <code>GPIO_DT_SPEC_GET(...)</code> are macros that expand to
+references into <code>devicetree_generated.h</code> — at compile time, <code>led</code> gets
+initialized with the actual GPIO port pointer + pin number + flags baked in
+as constants. There's no runtime parsing of devicetree at all.</p>
+<hr />
+<h2 id="3-kconfig-how-to-readfind-options">3. Kconfig: how to read/find options<a class="headerlink" href="#3-kconfig-how-to-readfind-options" title="Permanent link">&para;</a></h2>
+<h3 id="31-what-kconfig-is">3.1 What Kconfig is<a class="headerlink" href="#31-what-kconfig-is" title="Permanent link">&para;</a></h3>
+<p>Kconfig is the same configuration language the Linux kernel uses. Every
+<code>Kconfig</code> file (no extension) in the Zephyr tree declares options like:</p>
+<div class="language-kconfig highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">config</span><span class="w"> </span>ADC
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="nb">bool</span><span class="w"> </span><span class="s2">&quot;ADC Driver&quot;</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="k">default</span><span class="w"> </span>n
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="k">help</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">      </span>Enable<span class="w"> </span>ADC<span class="w"> </span><span class="p">(</span>Analog<span class="w"> </span>to<span class="w"> </span>Digital<span class="w"> </span>Converter)<span class="w"> </span>driver<span class="w"> </span>subsystem.
+</span></code></pre></div>
+<p>This declares <code>CONFIG_ADC</code> as a boolean, default <code>n</code> (off). Your <code>prj.conf</code>
+overrides it to <code>y</code>.</p>
+<p><code>prj.conf</code> is <strong>not</strong> Kconfig syntax itself — it's a flat list of
+<code>CONFIG_XXX=value</code> overrides that get layered on top of all the defaults
+collected from every <code>Kconfig</code> file in the tree.</p>
+<h3 id="32-where-kconfig-options-come-from-the-search-space">3.2 Where Kconfig options come from (the search space)<a class="headerlink" href="#32-where-kconfig-options-come-from-the-search-space" title="Permanent link">&para;</a></h3>
+<p>Roughly, for this project, Kconfig options come from:</p>
+<ul>
+<li><code>zephyr/Kconfig</code> (root) — pulls in everything else via <code>source</code> statements</li>
+<li><code>zephyr/drivers/*/Kconfig</code> — one per driver subsystem (<code>drivers/adc/Kconfig</code>,
+  <code>drivers/gpio/Kconfig</code>, <code>drivers/serial/Kconfig</code>...)</li>
+<li><code>zephyr/subsys/*/Kconfig</code> — logging, shell, bluetooth, etc.</li>
+<li><code>zephyr/lib/libc/picolibc/Kconfig</code> — C library options (e.g. <code>PICOLIBC_IO_FLOAT</code>)</li>
+<li><code>modules/hal_stm32/Kconfig</code> — STM32-specific HAL options</li>
+<li><code>zephyr/boards/st/stm32f4_disco/Kconfig.defconfig</code> — defaults specific to
+  this board</li>
+</ul>
+<h3 id="33-how-to-find-what-you-can-add">3.3 How to <em>find</em> what you can add<a class="headerlink" href="#33-how-to-find-what-you-can-add" title="Permanent link">&para;</a></h3>
+<p>You don't memorize these — you search. Three good ways:</p>
+<p><strong>a) <code>west build -t guiconfig</code> (or <code>menuconfig</code>)</strong> — interactive UI, run from
+the build directory:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">cd</span><span class="w"> </span>build
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>west<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>menuconfig<span class="w">    </span><span class="c1"># ncurses UI</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># or</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>west<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>guiconfig<span class="w">     </span><span class="c1"># graphical UI (needs a display)</span>
+</span></code></pre></div>
+<p>This shows every option, its current value, help text, and dependencies —
+searchable with <code>/</code>.</p>
+<p><strong>b) grep the source tree</strong> for the symbol name (without <code>CONFIG_</code>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">&quot;config PICOLIBC_IO_FLOAT&quot;</span><span class="w"> </span>zephyr/
+</span></code></pre></div>
+<p>This is how we found <code>CONFIG_PICOLIBC_IO_FLOAT</code> for <code>%f</code> printf support —
+search for the <em>feature</em> you want (e.g. "float printf"), find the <code>config</code>
+block, read its <code>help</code> text and <code>depends on</code> line.</p>
+<p><strong>c) Check what's already enabled</strong> after a build:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>grep<span class="w"> </span>CONFIG_ADC<span class="w"> </span>build/zephyr/.config
+</span></code></pre></div>
+<p><code>.config</code> is the full resolved set of every option (thousands of lines) —
+useful for confirming whether something you expect is actually on, including
+options pulled in automatically as dependencies of things you <em>did</em> set.</p>
+<h3 id="34-prjconf-in-this-project-annotated">3.4 prj.conf in this project, annotated<a class="headerlink" href="#34-prjconf-in-this-project-annotated" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>CONFIG_GPIO=y
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a># Compiles in the GPIO driver subsystem. Needed because main.c calls
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a># gpio_pin_configure_dt() / gpio_pin_set_dt() etc. Without this, those
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a># calls would fail to link (or the GPIO device wouldn&#39;t be ready).
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>CONFIG_ADC=y
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a># Compiles in the ADC driver subsystem (drivers/adc/Kconfig).
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a># Needed for adc_read_dt() in main.c. Pairs with the &amp;adc1 node
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a># being status=&quot;okay&quot; in the overlay — DT says &quot;ADC1 exists and
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a># these channels are wired&quot;, Kconfig says &quot;compile the code that
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a># can talk to it&quot;.
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>CONFIG_PICOLIBC_IO_FLOAT=y
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a># picolibc (the C library) ships in a few size variants. By default
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a># printf/snprintf don&#39;t support %f to save flash. This option pulls
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a># in the full float-capable printf, used by main.c&#39;s
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a># snprintf(line, sizeof(line), &quot;Batt: %4.2fV ...&quot;, vbat).
+</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>
+</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>CONFIG_USE_SEGGER_RTT=y
+</span><span id="__span-11-20"><a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a>CONFIG_RTT_CONSOLE=y
+</span><span id="__span-11-21"><a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a>CONFIG_CONSOLE=y
+</span><span id="__span-11-22"><a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a># Route the console (printk/printf output) over SEGGER RTT — a
+</span><span id="__span-11-23"><a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a># debug channel over the SWD/ST-LINK connection — instead of a UART.
+</span><span id="__span-11-24"><a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a># This is why `pyocd rtt` shows your printk() output without any
+</span><span id="__span-11-25"><a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a># UART wiring.
+</span><span id="__span-11-26"><a id="__codelineno-11-26" name="__codelineno-11-26" href="#__codelineno-11-26"></a>
+</span><span id="__span-11-27"><a id="__codelineno-11-27" name="__codelineno-11-27" href="#__codelineno-11-27"></a>CONFIG_LOG=y
+</span><span id="__span-11-28"><a id="__codelineno-11-28" name="__codelineno-11-28" href="#__codelineno-11-28"></a>CONFIG_LOG_BACKEND_RTT=y
+</span><span id="__span-11-29"><a id="__codelineno-11-29" name="__codelineno-11-29" href="#__codelineno-11-29"></a># Enable the logging subsystem and send log messages (LOG_INF etc.)
+</span><span id="__span-11-30"><a id="__codelineno-11-30" name="__codelineno-11-30" href="#__codelineno-11-30"></a># over the same RTT channel.
+</span></code></pre></div>
+<h3 id="35-typical-workflow-when-adding-a-new-feature">3.5 Typical workflow when adding a new feature<a class="headerlink" href="#35-typical-workflow-when-adding-a-new-feature" title="Permanent link">&para;</a></h3>
+<ol>
+<li>You want to use some Zephyr API (e.g. <code>adc_read_dt()</code>).</li>
+<li>Check its header (<code>zephyr/include/zephyr/drivers/adc.h</code>) — usually a
+   comment or the driver's <code>Kconfig</code> tells you what to enable.</li>
+<li>Add <code>CONFIG_&lt;SUBSYSTEM&gt;=y</code> to <code>prj.conf</code>.</li>
+<li>Add/enable the matching devicetree node (overlay) so the driver has
+   something to bind to.</li>
+<li>Build. If something's missing, the error usually points at either:</li>
+<li>a devicetree error (<code>devicetree error: ...</code> during CMake) → fix the overlay</li>
+<li>a missing symbol at link time → missing <code>CONFIG_*</code></li>
+<li><code>device_is_ready()</code> returning false at runtime → DT node disabled or
+     wrong <code>compatible</code></li>
+</ol>
+<hr />
+<h2 id="4-quick-reference-files-in-this-project">4. Quick reference: files in this project<a class="headerlink" href="#4-quick-reference-files-in-this-project" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>System</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zephyr/dts/arm/st/f4/stm32f405.dtsi</code></td>
+<td>DT</td>
+<td>Defines all STM32F407 peripherals (mostly disabled)</td>
+</tr>
+<tr>
+<td><code>zephyr/boards/st/stm32f4_disco/stm32f4_disco.dts</code></td>
+<td>DT</td>
+<td>Genuine Discovery board wiring (West-managed, don't edit)</td>
+</tr>
+<tr>
+<td><code>app/boards/stm32f4_disco.overlay</code></td>
+<td>DT</td>
+<td><strong>C30D-specific</strong> pin/peripheral overrides (yours)</td>
+</tr>
+<tr>
+<td><code>modules/hal/stm32/dts/st/f4/stm32f407v(e-g)tx-pinctrl.dtsi</code></td>
+<td>DT</td>
+<td>Lookup table of valid pin/peripheral combos (<code>tim2_ch1_pa15</code> etc.)</td>
+</tr>
+<tr>
+<td><code>zephyr/Kconfig</code> + driver/subsys <code>Kconfig</code> files</td>
+<td>Kconfig</td>
+<td>Declares every <code>CONFIG_*</code> option and its defaults</td>
+</tr>
+<tr>
+<td><code>app/prj.conf</code></td>
+<td>Kconfig</td>
+<td><strong>Your</strong> overrides — what's compiled into this app</td>
+</tr>
+<tr>
+<td><code>build/zephyr/zephyr.dts</code></td>
+<td>DT (generated)</td>
+<td>Final merged devicetree, after build</td>
+</tr>
+<tr>
+<td><code>build/zephyr/.config</code></td>
+<td>Kconfig (generated)</td>
+<td>Final resolved config, after build</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../architecture/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Architecture">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Architecture
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../markdown/" class="md-footer__link md-footer__link--next" aria-label="Next: Markdown in 5min">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Markdown in 5min
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 The authors
+
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"search":"../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.6e5f0216.min.js"></script>
+      
+    
+  </body>
+</html>

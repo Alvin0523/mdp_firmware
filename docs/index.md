@@ -9,7 +9,7 @@ Zephyr-based firmware for the Wheeltec C30D (STM32F407) car.
 - [west.md](west.md) — `west.yml` manifest, plus how devicetree overlays and Kconfig work, in depth.
 - [references/](references/) — vendor schematics and board docs (PDF).
 
-Feature status (WHEELTEC stock firmware vs. what this project implements) lives in the repo [README](../README.md).
+Feature status (WHEELTEC stock firmware vs. what this project implements) lives in the repo [README](https://github.com/Alvin0523/mdp_firmware/blob/main/README.md).
 
 ```bash
 zensical serve   # browse these docs in a browser

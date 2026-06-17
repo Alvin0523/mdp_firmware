@@ -1,0 +1,54 @@
+[workspace]
+authors = ["Wei Ming <alvinwm0523@gmail.com>"]
+channels = ["conda-forge"]
+name = "mdp_firmware"
+platforms = ["linux-64","osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+## Hardware Check
+pack = { cmd = "pyocd pack update && pyocd pack install stm32f407vetx", description = "Install STM32F407 target pack" }
+probe = { cmd = 'pyocd list && pyocd cmd -t stm32f407vetx -c "show target;quit"', description = "Detect connected probe and chip" }
+
+## Environment
+pixi-install = { cmd = "pixi install", description = "Sync pixi environment" }
+
+## West Workspace Setup
+west-update = { cmd = "west update", description = "Fetch zephyr + modules" }
+west-export = { cmd = "west zephyr-export", description = "Register Zephyr CMake package" }
+west-sdk = { cmd = "west sdk install -t arm-zephyr-eabi", description = "Install ARM toolchain" }
+setup = { depends-on = ["pixi-install", "pack", "west-update", "west-export", "west-sdk"], description = "Full one-shot setup: pack, west update/export, ARM SDK" }
+
+## App Build
+build = { cmd = "west build -b stm32f4_disco app -p", description = "Build app/ for STM32F4 Discovery" }
+flash = { cmd = "west flash -r pyocd", description = "Flash built firmware to board" }
+rtt = { cmd = "pyocd rtt -t stm32f407vetx", description = "Stream RTT logs from STM32" }
+
+## Kconfig
+menuconfig = { cmd = "west build -t menuconfig", description = "Browse/edit Kconfig options (ncurses UI)" }
+guiconfig = { cmd = "west build -t guiconfig", description = "Browse/edit Kconfig options (graphical UI)" }
+
+
+
+[dependencies]
+tio = "*"
+zensical = "*"
+ninja = "*"
+pyelftools = "*"
+pyyaml = "*"
+pykwalify = "*"
+canopen = "*"
+packaging = "*"
+progress = "*"
+patool = "*"
+psutil = "*"
+pyserial = "*"
+requests = "*"
+semver = "*"
+anytree = "*"
+intelhex = "*"
+
+[pypi-dependencies]
+west = "*"
+pyocd = "*"
+pylink-square = "*"

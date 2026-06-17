@@ -1,0 +1,24 @@
+manifest:
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+    - name: eclipse-zenoh
+      url-base: https://github.com/eclipse-zenoh
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: v4.0.0
+      import:
+        name-allowlist:
+          - cmsis          # ARM Cortex core headers (CPU defs, NVIC, etc.)
+          - hal_stm32      # ST hardware abstraction — STM32F407 drivers/pinctrl/clock
+          - picolibc       # Small C library (printf, malloc, etc.) used by Zephyr
+          - segger         # SEGGER RTT — debug print over ST-LINK without UART
+    - name: zenoh-pico
+      remote: eclipse-zenoh
+      revision: 1.9.0
+      path: modules/lib/zenoh-pico
+
+  self:
+    path: mdp_firmware               # This repo (mdp_firmware/) is the West manifest + workspace root

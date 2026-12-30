@@ -2,7 +2,7 @@
 
 Zephyr-based firmware for the Wheeltec C30D (STM32F407) car.
 
-Full docs: [docs/index.md](docs/index.md) — start with [setup/quickstart.md](docs/setup/quickstart.md) to build and flash.
+Full docs: [docs/index.md](docs/index.md) — start with [docs/quickstart.md](docs/quickstart.md) to build and flash.
 
 ---
 
